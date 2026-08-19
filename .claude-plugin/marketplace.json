@@ -1,0 +1,12 @@
+{
+  "name": "demo-capture",
+  "description": "Shoot a product demo on the real thing: window capture that follows the window, beats measured from the footage rather than guessed, and identity scrubbed before you roll.",
+  "owner": { "name": "Seb" },
+  "plugins": [
+    {
+      "name": "demo-capture",
+      "source": "./",
+      "description": "Record and edit product demo videos of a live app on real accounts."
+    }
+  ]
+}

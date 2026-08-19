@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>recorder</title>
+<script>
+  (async () => {
+    try {
+      const cfg = await window.recorder.config();
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          mandatory: {
+            chromeMediaSource: "desktop",
+            chromeMediaSourceId: cfg.sourceId,
+            // A floor, not a target: without it the encoder drops to a few
+            // frames per second on mostly-static content and typing stutters.
+            minFrameRate: cfg.minFrameRate,
+            maxFrameRate: cfg.maxFrameRate,
+            maxWidth: cfg.maxWidth,
+            maxHeight: cfg.maxHeight,
+          },
+        },
+      });
+
+      const mime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+        .find((m) => MediaRecorder.isTypeSupported(m));
+
+      const chunks = [];
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12_000_000 });
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const blob = new Blob(chunks, { type: mime });
+        await window.recorder.done(await blob.arrayBuffer());
+      };
+
+      rec.start(200);
+      // Fixed duration, then a settle beat so the final chunk is flushed before
+      // stop. Recording by duration is what avoids a truncated tail.
+      setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, cfg.seconds * 1000);
+    } catch (err) {
+      window.recorder.fail(err && err.message ? err.message : err);
+    }
+  })();
+</script>

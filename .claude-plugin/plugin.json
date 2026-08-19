@@ -1,0 +1,7 @@
+{
+  "name": "demo-capture",
+  "description": "Record and edit product demo videos of a live app: headless window capture, beat measurement from the footage, and identity scrubbing for filming on real accounts.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": ["video", "demo", "screen-recording", "electron", "skill"]
+}
