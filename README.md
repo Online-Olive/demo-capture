@@ -10,11 +10,15 @@ roll.
 ## Install
 
 ```bash
-/plugin marketplace add ~/Documents/Code/demo-capture-plugin
+/plugin marketplace add Online-Olive/demo-capture
 /plugin install demo-capture@demo-capture
 ```
 
-Or point the marketplace at a git remote once it is pushed.
+From a local checkout instead:
+
+```bash
+/plugin marketplace add ~/Documents/Code/demo-capture-plugin
+```
 
 Restart the session after installing so the skill loads.
 
